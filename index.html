@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>挑戦状が届いている</title>
+<meta property="og:title" content="挑戦状が届いている">
+<meta property="og:description" content="同じ写真・同じ問題で勝負しろ。">
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#15171a;color:#e4d8bf;font-family:-apple-system,"Hiragino Sans",sans-serif;text-align:center}
+.box{padding:32px 24px;max-width:360px}
+h1{font-family:"Hiragino Mincho ProN",serif;font-size:28px;margin:0 0 8px}
+.from{color:#b8955a;font-size:22px;font-family:"Hiragino Mincho ProN",serif}
+.code{font-family:ui-monospace,Menlo,monospace;font-size:26px;letter-spacing:.12em;margin:18px 0;background:#23201a;padding:10px;border-radius:4px}
+a.btn{display:block;margin:10px 0;padding:14px;border-radius:4px;text-decoration:none;font-weight:700}
+.open{background:#b3261e;color:#fff}.store{border:2px solid #cbbd9f;color:#e4d8bf}
+small{color:#cbbd9f;display:block;margin-top:14px;line-height:1.7}
+</style></head>
+<body><div class="box">
+<div class="from" id="from"></div>
+<h1>挑戦状が届いている</h1>
+<div class="code" id="code">—</div>
+<a class="btn open" id="open" href="#">アプリで受けて立つ</a>
+<a class="btn store" id="store" href="#">アプリを入手する</a>
+<small>アプリが開かないときは、このコードをアプリTOPの「挑戦状のコードで受ける」に入れてください。</small>
+</div>
+<script>
+// TODO: App Store の URL が決まったら差し替え
+var STORE = "https://apps.apple.com/";
+var p = new URLSearchParams(location.search);
+var code = (p.get("code") || "").toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 10);
+var from = (p.get("f") || "").replace(/[<>]/g, "").slice(0, 12);
+document.getElementById("code").textContent = code || "—";
+if (from) document.getElementById("from").textContent = from + " から";
+var dare = (p.get("i") || "").replace(/[^A-Za-z0-9]/g, "").slice(0, 8);
+var q = [];
+if (from) q.push("f=" + encodeURIComponent(from));
+if (dare.length === 8) q.push("i=" + dare);
+var app = "beppankentei://c/" + encodeURIComponent(code) + (q.length ? "?" + q.join("&") : "");
+document.getElementById("open").href = app;
+document.getElementById("store").href = STORE;
+if (code) setTimeout(function () { location.href = app; }, 300);
+</script>
+</body></html>
